@@ -102,21 +102,18 @@ def switch_turns():
 COUNT_2 = 5
 BOARD = make_board(6,7)
 # DECENTLY DIFFICULT
-def putting_peices_in_board(move):
-	# create a for loop with the previous function (input_p_c_c)
-	# update the grid
-	global COUNT_2
-	global BOARD
-	global X_or_O
-	for j in range(move,move + 1,1):
-		COUNT_2 = 5
-		for i in range(0,1,1):
-			if BOARD[COUNT_2][move - 1] == ".":
-				BOARD[COUNT_2][move - 1] = X_or_O
-			elif BOARD[COUNT_2][move - 1] != ".":
-				COUNT_2 -=1
-				continue
-	return ""
+def putting_peices_in_board(col, board, piece):
+	if 0 <= col <= 7:
+		return False
+	if board[0][col] != ".":
+		return False
+	for row in board[::-1]:
+		if board[row][col] == "X" or board[row][col] == "O":
+			int(row) -= 1
+		if board[row][col] == ".":
+			board[row][col] = piece
+			return True
+		return False
 
 
 # DIFFICULT, DANGER, LONG TASK, DON'T BE AFRAID TO ASK FOR HELP
@@ -143,12 +140,12 @@ def run():
 	# 	place the peice
 	# 	switch turns
 	choose_first_player(player_1, player_2)
-	for i in range(1, 42, 1):
+	for i in range(1,43,1):
 		print(f"Turn: {i}")
 		if check_for_win == True:
 			break
 		print(print_board(BOARD))
-		print(putting_peices_in_board(input_player_column_choice(switch_turns()[0])))
+		print(putting_peices_in_board(input_player_column_choice(switch_turns()[0]), BOARD, X_or_O))
 		switch_turns()
 	return "DRAW: Nobody won"
 print(run())
